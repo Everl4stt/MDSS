@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Дашборд{% endblock %}
+{% block page_title %}Дашборд{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon stat-icon--blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
+    </div>
+    <div class="stat-body">
+      <span class="stat-value" id="stat-docs">—</span>
+      <span class="stat-label">Документов в базе</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon stat-icon--green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+    </div>
+    <div class="stat-body">
+      <span class="stat-value" id="stat-active">—</span>
+      <span class="stat-label">Проиндексировано</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon stat-icon--amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div class="stat-body">
+      <span class="stat-value" id="stat-pending">—</span>
+      <span class="stat-label">Ожидают индексации</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon stat-icon--purple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <div class="stat-body">
+      <span class="stat-value" id="stat-chats">—</span>
+      <span class="stat-label">Запросов сегодня</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-grid">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Последние документы</h2>
+      <a href="/admin/documents" class="btn btn-ghost btn-sm">Все →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>МКБ-10</th>
+            <th>Статус</th>
+            <th>Загружен</th>
+          </tr>
+        </thead>
+        <tbody id="recent-docs">
+          <tr><td colspan="4" class="table-empty">Загрузка...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Быстрые действия</h2>
+    </div>
+    <div class="quick-actions">
+      <a href="/admin/documents" class="qa-item">
+        <div class="qa-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div>
+          <div class="qa-title">Загрузить PDF</div>
+          <div class="qa-desc">Добавить клиническую рекомендацию</div>
+        </div>
+      </a>
+      <a href="/admin/chat" class="qa-item">
+        <div class="qa-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="qa-title">Тестовый чат</div>
+          <div class="qa-desc">Проверить качество ответов</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin/static/dashboard.js"></script>
+{% endblock %}

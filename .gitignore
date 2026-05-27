@@ -1,0 +1,104 @@
+# =============================================================
+# СППВР — .gitignore
+# =============================================================
+
+# --- Секреты  -------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+
+# --- Python --------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# mypy / pyright
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+
+# --- ML-модели  -----
+# HuggingFace cache
+models/
+.cache/huggingface/
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# sentence-transformers
+sentence_transformers/
+
+
+# --- Загруженные PDF-документы (хранить в S3 / volume) -------
+uploads/
+documents/
+*.pdf
+
+
+# --- Логи и временные файлы ----------------------------------
+logs/
+*.log
+*.log.*
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+
+# --- База данных (локальные дампы) ---------------------------
+*.sql.gz
+*.dump
+mariadb_data/
+mysql_data/
+
+
+# --- IDE -----------------------------------------------------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+
+# --- Docker --------------------------------------------------
+# docker-compose override для локальной разработки
+docker-compose.override.yml

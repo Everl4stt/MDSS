@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Тестовый чат{% endblock %}
+{% block page_title %}Тестовый чат{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-ghost btn-sm" onclick="clearChat()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;margin-right:5px">
+    <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.78"/>
+  </svg>
+  Новый диалог
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+
+  <!-- ── Список сообщений ──────────────────────────────── -->
+  <div class="chat-main">
+    <div class="messages" id="messages">
+      <div class="message message-system">
+        <div class="message-bubble">
+          Добро пожаловать в тестовый чат СППВР. Задайте вопрос по клинической ситуации — система найдёт
+          релевантные разделы из официальных клинических рекомендаций Минздрава РФ и сформирует ответ.
+        </div>
+      </div>
+    </div>
+
+    <form class="chat-input-bar" id="chat-form" onsubmit="sendMessage(event)">
+      <textarea
+        class="chat-textarea"
+        id="chat-input"
+        placeholder="Опишите клиническую ситуацию..."
+        rows="1"
+        onkeydown="handleKey(event)"
+        oninput="autoResize(this)"
+      ></textarea>
+      <button class="btn-send" type="submit" id="send-btn" title="Отправить (Enter)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+    <p class="chat-disclaimer">
+      Ответы основаны исключительно на текстах клинических рекомендаций из базы.
+      Система не предоставляет медицинских консультаций.
+    </p>
+  </div>
+
+  <!-- ── Панель источников ─────────────────────────────── -->
+  <aside class="sources-panel" id="sources-panel">
+    <div class="sources-header">
+      <h2 class="sources-title">Источники</h2>
+      <span class="sources-badge" id="sources-badge">0</span>
+    </div>
+    <div class="sources-list" id="sources-list">
+      <p class="sources-empty">После первого запроса здесь появятся источники, на основе которых сформирован ответ.</p>
+    </div>
+  </aside>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin/static/chat.js"></script>
+{% endblock %}

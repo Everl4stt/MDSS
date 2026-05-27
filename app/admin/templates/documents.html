@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Документы{% endblock %}
+{% block page_title %}Клинические рекомендации{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary" onclick="openUploadModal()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-right:6px">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+  </svg>
+  Загрузить PDF
+</button>
+{% endblock %}
+
+{% block content %}
+<!-- Фильтры -->
+<div class="filters-bar">
+  <input class="field-input search-input" type="search" id="search-input"
+         placeholder="Поиск по названию или МКБ-10..." oninput="filterDocs()">
+  <select class="field-input status-filter" id="status-filter" onchange="filterDocs()">
+    <option value="">Все статусы</option>
+    <option value="active">Активные</option>
+    <option value="pending">Ожидают</option>
+    <option value="indexing">Индексируются</option>
+    <option value="error">Ошибка</option>
+  </select>
+</div>
+
+<!-- Таблица -->
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>МКБ-10</th>
+          <th>Год</th>
+          <th>Чанков</th>
+          <th>Статус</th>
+          <th>Загружен</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="docs-tbody">
+        <tr><td colspan="7" class="table-empty">
+          <div class="spinner"></div>Загрузка...
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span id="docs-count" class="table-count">—</span>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+
+<!-- ── Модальное окно: загрузка PDF ──────────────────────── -->
+<div class="modal-overlay" id="upload-modal" style="display:none" onclick="closeUploadModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Загрузить документ</h2>
+      <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+    </div>
+
+    <form id="upload-form" class="modal-body" onsubmit="submitUpload(event)">
+      <div class="drop-zone" id="drop-zone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="drop-icon">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <p class="drop-text">Перетащите PDF сюда<br><span>или нажмите для выбора файла</span></p>
+        <input type="file" id="file-input" name="file" accept=".pdf" style="display:none" onchange="handleFileSelect(event)">
+      </div>
+      <div class="file-preview" id="file-preview" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px;color:var(--c-red)">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span id="file-name">—</span>
+        <button type="button" class="btn-icon" onclick="clearFile()">×</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="doc-title">Название (необязательно)</label>
+        <input class="field-input" type="text" id="doc-title" name="title"
+               placeholder="Будет извлечено из PDF автоматически">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="doc-mkb">МКБ-10 коды</label>
+          <input class="field-input" type="text" id="doc-mkb" name="mkb_codes"
+                 placeholder="A00, A01">
+        </div>
+        <div class="field">
+          <label class="field-label" for="doc-year">Год</label>
+          <input class="field-input" type="number" id="doc-year" name="year"
+                 placeholder="2026" min="2000" max="2040">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="doc-url">Ссылка на cr.minzdrav.gov.ru</label>
+        <input class="field-input" type="url" id="doc-url" name="source_url"
+               placeholder="https://cr.minzdrav.gov.ru/...">
+      </div>
+
+      <div id="upload-error" class="alert alert-error" style="display:none"></div>
+      <div id="upload-progress" class="progress-wrap" style="display:none">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="progress-label">Загрузка...</span>
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeUploadModal()">Отмена</button>
+      <button class="btn btn-primary" onclick="submitUpload()">Загрузить</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── Модальное окно: подтверждение удаления ───────────── -->
+<div class="modal-overlay" id="delete-modal" style="display:none" onclick="closeDeleteModal(event)">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2 class="modal-title">Удалить документ?</h2>
+      <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Документ <strong id="delete-doc-name"></strong> и все его чанки будут удалены безвозвратно.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeDeleteModal()">Отмена</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Удалить</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin/static/documents.js"></script>
+{% endblock %}

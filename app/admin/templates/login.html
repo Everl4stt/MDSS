@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — СППВР</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/static/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-mark">СП</span>
+      <span class="logo-text">СППВР</span>
+    </div>
+    <p class="login-subtitle">Система поддержки принятия врачебных решений</p>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/admin/login" class="login-form">
+      <div class="field">
+        <label class="field-label" for="username">Логин</label>
+        <input class="field-input" type="text" id="username" name="username"
+               autocomplete="username" required autofocus placeholder="admin">
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">Пароль</label>
+        <input class="field-input" type="password" id="password" name="password"
+               autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-full" type="submit">Войти</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
